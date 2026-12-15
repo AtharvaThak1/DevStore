@@ -1,9 +1,5 @@
 import passport from "../config/passport.js";
-import {
-  signAuthToken,
-  setAuthCookie,
-  clearAuthCookie,
-} from "../utils/token.js";
+import { signAuthToken } from "../utils/token.js";
 
 export function handleOAuthCallback(provider) {
   return (req, res, next) => {
@@ -23,8 +19,8 @@ export function handleOAuthCallback(provider) {
 
       try {
         const token = signAuthToken(user);
-        setAuthCookie(res, token);
-        return res.redirect(clientUrl);
+        // hash fragment is never sent to servers / logs
+        return res.redirect(`${clientUrl}/oauth-success#token=${token}`);
       } catch {
         return res.redirect(`${clientUrl}/login?error=oauth_failed`);
       }
@@ -36,7 +32,7 @@ export function getMe(req, res) {
   return res.json({ user: req.user });
 }
 
+// Stateless JWT: the client just deletes its token
 export function logout(_req, res) {
-  clearAuthCookie(res);
   return res.json({ ok: true });
 }

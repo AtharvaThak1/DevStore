@@ -9,6 +9,7 @@ import Publish from "./pages/Publish";
 import AppDetail from "./pages/AppDetail";
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
+import OAuthSuccess from "./pages/OAuthSuccess";
 
 const App = () => {
   const fetchUser = useAuthStore((state) => state.fetchUser);
@@ -21,6 +22,7 @@ const App = () => {
     <Routes>
       {/* Public routes */}
       <Route path="/login" element={<Login />} />
+      <Route path="/oauth-success" element={<OAuthSuccess />} />
 
       {/* Protected routes */}
       <Route element={<ProtectedRoute />}>

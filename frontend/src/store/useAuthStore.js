@@ -1,12 +1,17 @@
-// frontend/src/store/useAuthStore.js
 import { create } from "zustand";
-import client from "../api/client.js";
+import client, { getToken, clearToken } from "../api/client.js";
 
 export const useAuthStore = create((set) => ({
   user: null,
   loading: true,
 
   fetchUser: async () => {
+    // no token = not logged in, skip the network call
+    if (!getToken()) {
+      set({ user: null, loading: false });
+      return;
+    }
+
     try {
       const res = await client.get("/auth/me");
       set({ user: res.data.user || null });
@@ -18,10 +23,7 @@ export const useAuthStore = create((set) => ({
   },
 
   logout: async () => {
-    try {
-      await client.post("/auth/logout");
-    } finally {
-      set({ user: null });
-    }
+    clearToken();
+    set({ user: null });
   },
 }));

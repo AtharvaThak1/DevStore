@@ -4,7 +4,6 @@ dotenv.config();
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
-import cookieParser from "cookie-parser";
 
 //config
 import connectDB from "./config/db.js";
@@ -33,10 +32,10 @@ app.use(
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(morgan("dev"));
-app.use(cookieParser());
 app.use(express.json());
 
 app.get("/", (req, res) => {
