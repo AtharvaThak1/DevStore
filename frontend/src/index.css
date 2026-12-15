@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #09090b;
+  --color-surface: #111114;
+  --color-elevated: #18181b;
+
+  /* Borders */
+  --color-subtle: #27272a;
+  --color-strong: #3f3f46;
+
+  /* Text */
+  --color-primary: #f4f4f5;
+  --color-secondary: #a1a1aa;
+  --color-muted: #71717a;
+
+  /* Primary CTA */
+  --color-cta: #f4f4f5;
+  --color-cta-ink: #09090b;
+
+  /* Category & icon accents */
+  --color-accent-emerald: #10b981;
+  --color-accent-sky: #38bdf8;
+  --color-accent-amber: #f59e0b;
+  --color-accent-violet: #a78bfa;
+  --color-accent-rose: #f43f5e;
+
+  /* Status */
+  --color-error: #fca5a5;
+  --color-error-bg: #450a0a;
+  --color-error-border: #7f1d1d;
+  --color-warn: #fcd34d;
+  --color-warn-bg: #451a03;
+  --color-ok: #6ee7b7;
+  --color-ok-bg: #022c22;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes loaderAnim {
+  0% {
+    inset: 0 35px 35px 0;
+  }
+
+  12.5% {
+    inset: 0 35px 0 0;
+  }
+
+  25% {
+    inset: 35px 35px 0 0;
+  }
+
+  37.5% {
+    inset: 35px 0 0 0;
+  }
+
+  50% {
+    inset: 35px 0 0 35px;
+  }
+
+  62.5% {
+    inset: 0 0 0 35px;
+  }
+
+  75% {
+    inset: 0 0 35px 35px;
+  }
+
+  87.5% {
+    inset: 0 0 35px 0;
+  }
+
+  100% {
+    inset: 0 35px 35px 0;
+  }
+}
+
+@theme {
+  --animate-loaderAnim: loaderAnim 2.5s infinite;
+}
