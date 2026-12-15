@@ -8,6 +8,9 @@
       "source": "/api/:path*",
       "destination": "https://devstore-74ig.onrender.com/api/:path*"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
