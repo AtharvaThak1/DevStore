@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
+import { API_BASE } from "../api/client";
 import Card from "../components/Card";
 import { useAuthStore } from "../store/useAuthStore";
 
@@ -81,7 +82,7 @@ const Login = () => {
     if (redirecting) return;
     setRedirecting(provider);
     useAuthStore.setState({ loading: true });
-    window.location.href = `/auth/${provider}`;
+    window.location.href = `${API_BASE}/auth/${provider}`;
   };
 
   if (loading && !redirecting) {

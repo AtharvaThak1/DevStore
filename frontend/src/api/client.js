@@ -1,6 +1,12 @@
 import axios from "axios";
 
+export const API_BASE = String(import.meta.env.VITE_API_URL || "").replace(
+  /\/+$/,
+  "",
+);
+
 const client = axios.create({
+  baseURL: API_BASE,
   withCredentials: true,
 });
 
